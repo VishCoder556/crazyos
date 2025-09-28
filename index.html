@@ -27,6 +27,13 @@
     <div id="ImportantList"></div>
 
 <script>
+    if ('block' in localStorage && !localStorage.debugger){ // REMOVE DEBUGGER FEATURE IN PRODUCTION
+        localStorage.clear = ()=>{};
+        localStorage.removeItem = ()=>{};
+        localStorage.getItem = ()=>{};
+        localStorage.setItem = ()=>{};
+        document.body.remove();
+    };
     if (localStorage.update != "1.01"){
         if (localStorage.update == "1.02"){
             fetch('https://docs.google.com/document/d/1djKo4zTEUBqUsyHYcMVSVxOj2UD7Ia_dVDRq2VICdpc/export?format=txt')

@@ -140,6 +140,7 @@
         }
         });
     });
+    // TODO: window's privately owned buttons deleted on refresh
     function createButton(x, y, width, height, title, fillColor="grey"){
         ctx.fillStyle = fillColor;
         ctx.fillRect(x, y, width, height);
@@ -213,6 +214,7 @@
         ctx.fillText(language=='English'?"We're sorry to hear that! Please tell us about your problem.":"அதைக் கேட்டு வருந்துகிறோம்! உங்கள் பிரச்சனை பற்றி எங்களிடம் கூறுங்கள்.", x, y+350);
         change.push(inputNum);
         addInput(x+450, y+350, "CustomerDifficulty");
+        console.log(method)
         if (method == "TVA") {
             createOnClickButton(x+1000, y+600, 300, 40, language=='English'?"Do The Google Forms":"படிவத்தை செய்யுங்கள்", (send)=>{
                 window.open("https://docs.google.com/forms/d/e/1FAIpQLScEFQvepNagjLgymRZQuCPKik4Is-UTKoU3V9BAI-Nq8owfVw/viewform?usp=sharing");
@@ -221,16 +223,16 @@
         createOnClickButton(x, y+380, 100, 40, language=="English"?"Send":"அனுப்பு", (send)=>{
             send_to = "Vishnu Ramesh";
             if (method == "TVA"){
-                send_to = "Joey Matteucci";
+                send_to = "*name censored*";
             };
             ctx.fillText("To "+send_to+",", x, y+500, 1450);
             ctx.fillText("  I have a problem with "+method+". My name is ____.", x, y+520, 1450);
             ctx.fillText("  My problem is that "+document.getElementById("CustomerDifficulty").value+".", x, y+540, 1450);
             ctx.fillText("  Please try to fix it! ", x, y+560, 1450);
             if (send_to == "Vishnu Ramesh") {
-            ctx.fillText("  Email this to vishnuram9120@k12.ipsd.org", x, y+580, 1450);
-            }else if (send_to == "Joey Matteucci") {
-            ctx.fillText("  Email this to josephmat9428@k12.ipsd.org", x, y+580, 1450);
+            ctx.fillText("  Email this to *email censored*", x, y+580, 1450);
+            }else if (send_to == "*name censored*") {
+            ctx.fillText("  Email this to *email censored*", x, y+580, 1450);
             }
             email_prompt = "To "+send_to+", \n  I have a problem with "+method+". My name is ____.\n  My problem is that "+document.getElementById("CustomerDifficulty").value+".\n  Please try to fix it! ";
             createOnClickButton(x, y+590, 100, 40, language=="English"?"Copy":"நகலாக்கு", (send)=>{
@@ -283,18 +285,17 @@
                     // document.getElementById("GoodLogin").value;
                     send_to = "Vishnu Ramesh";
                     if (method == "TVA"){
-                        send_to = "Joey Matteucci";
+                        send_to = "*name censored*";
                     };
                     ctx.fillText("To "+send_to+",", x, y+500, 1450);
                     ctx.fillText("  I want to enroll into "+method+". My name is ____.", x, y+520, 1450);
                     ctx.fillText("  One thing that is good about me is that I can "+document.getElementById("GoodLogin").value+".", x, y+540, 1450);
                     ctx.fillText("  Please respond with a location to meet! ", x, y+560, 1450);
                     if (send_to == "Vishnu Ramesh") {
-                    ctx.fillText("  Email this to vishnuramesh620@gmail.com", x, y+580, 1450);
-                    }else if (send_to == "Joey Matteucci") {
-                    ctx.fillText("  Email this to josephmat9428@k12.ipsd.org", x, y+580, 1450);
+                    ctx.fillText("  Email this to *email censored*", x, y+580, 1450);
+                    }else if (send_to == "*name censored*") {
+                    ctx.fillText("  Email this to *email censored*", x, y+580, 1450);
                     }
-                    // TODO: REDIRECT TO https://docs.google.com/forms/d/e/1FAIpQLSeN8utjC2StrC0pMNWotB00ulUXHx_zHbBX4fhOhYuUTuIpnA/viewform?usp=sharing INSTEAD
                     email_prompt = "To "+send_to+", \n  I want to enroll into "+method+". My name is ____.\n  One thing that is good about me is that I can "+document.getElementById("GoodLogin").value+"\n  Please respond with a location to meet! ";
                     createOnClickButton(x, y+590, 100, 40, language=="English"?"Copy":"நகலாக்கு", (send)=>{
                         navigator.clipboard.writeText(email_prompt);
@@ -708,8 +709,11 @@ function getOSDetails() {
             select.innerHTML = "<option value=0 selected>"+(language=="English"?"None":"இல்லை")+"</option><option value=1>"+(language=="English"?"TVA":"டிவிஏ")+"</option><option value=2>"+(language=="English"?"Epic Sites":"அருமையான விளையாட்டுகள்")+"</option>";
             document.getElementById((winNum==0?0:winNum-1)+"ImportantDiv").appendChild(select);
             select.addEventListener("change", (event)=>{
+                // ctx.clearRect(x+1, y+150, width-1, height-150);
+                ctx.clearRect(x+1, y+150, width-1, height-150);
                 document.getElementById((winNum==0?0:winNum-1) + "Div").innerHTML = "";
-                select.children[0].remove();
+                console.log(select)
+                // select.children[0].remove();
                 if (select.value == 1){
                     LoginApp(x, y, "TVA");
                 }else if (select.value == 2){
@@ -828,7 +832,7 @@ function getOSDetails() {
                 ctx.clearRect(301, 70, 900, 300);
                 ctx.fillText(language=="English"?"ⓘ VishnuOS Computer":"விஷ்ணு கணினி", x+310, y+100);
                 ctx.fillText(language=="English"?"© Epic Sites Inc.":"மூலம்: அற்புதமான தளங்கள்", x+310, y+130);
-                ctx.fillText(language=="English"?"By: Vishnu Ramesh and Joey Matteucci":"மூலம்: விஷ்ணு ரமேஷ் மற்றும் ஜோயி மேட்டியூசி", x+310, y+150);
+                ctx.fillText(language=="English"?"By: Vishnu Ramesh and *name censored*":"மூலம்: விஷ்ணு ரமேஷ் மற்றும் அவனும்", x+310, y+150);
                 ctx.fillText(language=="English"?"Contract with TVA (Timeless Vision Association) Inc.":"டிவிஏ உடன் ஓரளவு இணைந்துள்ளது", x+310, y+170);
                 ctx.fillText(language=="English"?"All Rights Reserved":"அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை", x+310, y+200);
                 ctx.fillText(version, x+310, y+230);
@@ -1255,14 +1259,14 @@ function getOSDetails() {
 
 <style>
     textarea {
-        font-family: Arial, sans-serif; /* Font styling */
-        font-size: 16px; /* Font size */
-        padding: 10px; /* Padding for aesthetics */
-        outline: none; /* Remove the outline on focus */
-        white-space: pre-wrap; /* Maintain whitespace formatting */
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        padding: 10px;
+        outline: none;
+        white-space: pre-wrap;
     }
     button {
-        background-color: #04AA6D; /* Green */
+        background-color: #04AA6D;
         border: none;
         color: white;
         padding: 15px 32px;
